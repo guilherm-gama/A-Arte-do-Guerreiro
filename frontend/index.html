@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A Arte do Guerreiro • Arena</title>
+<link rel="icon" href="/seal.svg">
+<link rel="stylesheet" href="/style.css">
+<script defer src="/phaser.js"></script>
+<script type="module" src="/app.js"></script>
+</head>
+<body>
+<header><div class="wrap">
+<img src="/seal.svg" width="44" height="44" alt="" draggable="false">
+<nav aria-label="Principal">
+<button data-page="arena" data-icon="fight">Arena</button>
+<button data-page="fighters" data-icon="users">Lutadores</button>
+<button data-page="ranking" data-icon="trophy">Ranking</button>
+</nav>
+<div class="utilities"><button id="sound" aria-label="Som"></button><button id="help" data-icon="help">Como jogar</button></div>
+</div></header>
+<main>
+<section id="arena">
+<div id="cover">
+<canvas id="poster" aria-hidden="true"></canvas>
+<div class="wrap intro">
+<div class="copy">
+<h1 aria-label="A Arte do Guerreiro"><canvas id="title" width="174" height="61">A Arte do Guerreiro</canvas></h1>
+<p>Defenda os dois lados da arena e sobreviva<br class="wide"> ao máximo de ondas que conseguir</p>
+<div class="actions menu-controls"><button class="primary" id="play" data-icon="play">Iniciar luta</button>
+<button id="choose" aria-label="Escolher lutador"></button>
+<button id="hero-change" hidden data-icon="users">Personalizar herói</button>
+<button id="map-choice" aria-haspopup="dialog"></button></div>
+</div></div>
+</div>
+<div id="stats"><div class="wrap">
+<div class="stat"><i data-icon="trophy"></i><div>Recorde pessoal<strong id="points">0</strong></div></div>
+<div class="stat"><i data-icon="flame"></i><div>Maior combo<strong id="combo">0×</strong></div></div>
+<div class="stat"><i data-icon="waves"></i><div>Melhor onda<strong id="wave">0</strong></div></div>
+<div class="stat"><i data-icon="fight"></i><div>Lutas<strong id="games">0</strong></div></div>
+</div></div>
+</section>
+<section class="wrap sub" id="fighters" hidden></section>
+<section class="wrap sub" id="ranking" hidden></section>
+<section id="battle" hidden>
+<div class="hud"><button id="pause" title="Pausar partida" aria-label="Pausar partida"><strong id="score"></strong></button></div>
+<div id="stage"></div>
+</section>
+</main>
+<dialog></dialog><div id="toast" hidden role="status"></div>
+</body></html>

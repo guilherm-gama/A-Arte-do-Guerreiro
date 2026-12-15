@@ -1,0 +1,17 @@
+{
+  "name": "a-arte-do-guerreiro",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node -e \"import('node:path').then(({dirname,join})=>import('node:url').then(({pathToFileURL})=>import(pathToFileURL(join(dirname(process.env.npm_package_json),'backend','launcher.js')).href)))\"",
+    "test": "node --test tests/*.test.js",
+    "build:portable": "node portable.js dist/A-Arte-do-Guerreiro.html"
+  },
+  "dependencies": {
+    "phaser": "3.90.0"
+  }
+}

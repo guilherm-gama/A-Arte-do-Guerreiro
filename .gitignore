@@ -1,0 +1,26 @@
+# Dependencies
+node_modules/
+
+# Local data and SQLite databases
+/data/
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+.a-arte-do-guerreiro/
+a-arte-do-guerreiro-data/
+
+# Generated portable builds and old exports
+/dist/
+/A-Arte-do-Guerreiro.html
+/A-Arte-do-Guerreiro*.html
+/A-Arte-do-Guerreiro*.zip
+
+# Logs and operating-system files
+*.log
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Editor settings
+.vscode/
+.idea/
