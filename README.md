@@ -20,12 +20,6 @@ O pacote inclui o servidor Node.js, o Phaser e um banco SQLite inicial. Se o nav
 
 Ataque quando o inimigo entrar no alcance. Acertos no momento certo rendem pontos extras. Acertos consecutivos aumentam o multiplicador, e as pontuações das partidas aparecem no ranking local.
 
-## Dados salvos no SQLite
-
-A release guarda lutadores, personalizações e resultados no arquivo `%LOCALAPPDATA%\A-Arte-do-Guerreiro\dojo.sqlite`. Na primeira execução, o jogo copia o banco inicial para esse local. As execuções seguintes reutilizam o mesmo banco.
-
-Para demonstrar a persistência, crie um lutador, personalize o visual e termine uma partida. Feche o jogo e abra `Jogar.cmd` de novo. O lutador e o resultado continuam disponíveis em **Lutadores** e **Ranking**. O menu **Lutadores** também permite editar e excluir perfis.
-
 ## Executar pelo código-fonte
 
 Requer Node.js 22.13 ou superior e npm. Na raiz do repositório, execute os comandos abaixo.
