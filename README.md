@@ -1,69 +1,48 @@
 # A Arte do Guerreiro
 
-Jogo de reflexos e artes marciais em pixel art. Defenda os dois lados da arena, acerte o momento dos golpes e sobreviva às ondas de inimigos.
+Jogo de reflexos e artes marciais em pixel art. Defenda os dois lados da arena, acerte o momento de cada golpe e sobreviva a ondas cada vez mais rápidas. Escolha entre seis heróis personalizáveis e três cenários animados.
 
-## O jogo
+[**Baixar v1.0.0 para Windows x64**](https://github.com/guilherm-gama/A-Arte-do-Guerreiro/releases/download/v1.0.0/A-Arte-do-Guerreiro-v1.0.0-Windows-x64.zip) · [Notas da versão](https://github.com/guilherm-gama/A-Arte-do-Guerreiro/releases/tag/v1.0.0)
 
-- Seis heróis com cores personalizáveis.
-- Três mapas animados.
-- Sete inimigos apresentados gradualmente.
-- Combos, acertos perfeitos e ranking de partidas.
-- Teclado, toque e modo de tela cheia.
+## Como jogar no Windows
 
-## Jogar localmente
+1. Baixe o ZIP e extraia todo o conteúdo.
+2. Abra `Jogar.cmd` na pasta extraída. O jogo abre no navegador padrão.
+3. Mantenha a janela de comando aberta enquanto joga. Feche-a quando terminar.
 
-Requer Node.js 22.13 ou superior e npm. Na pasta do projeto, execute:
-
-```sh
-npm install
-npm start
-```
-
-Abra http://127.0.0.1:3000. Para encerrar, use Ctrl+C.
+O pacote inclui o servidor Node.js, o Phaser e um banco SQLite inicial. Se o navegador não abrir automaticamente, use o endereço exibido na janela de comando.
 
 | Ação | Controle |
 | --- | --- |
-| Atacar à esquerda | A ou seta esquerda |
-| Atacar à direita | D ou seta direita |
-| Pausar | P, Esc ou toque na pontuação |
-| Jogar pelo toque | Toque na metade correspondente da arena |
+| Atacar à esquerda | **A** ou **←** |
+| Atacar à direita | **D** ou **→** |
+| Pausar | **P**, **Esc** ou clique na pontuação |
 
-Espere o inimigo entrar no alcance. Acertos no momento certo rendem bônus. Sequências aumentam o multiplicador.
+Ataque quando o inimigo entrar no alcance. Acertos no momento certo rendem pontos extras. Acertos consecutivos aumentam o multiplicador, e as pontuações das partidas aparecem no ranking local.
 
-## Versão portátil
+## Dados salvos no SQLite
 
-Depois de instalar as dependências, execute:
+A release guarda lutadores, personalizações e resultados no arquivo `%LOCALAPPDATA%\A-Arte-do-Guerreiro\dojo.sqlite`. Na primeira execução, o jogo copia o banco inicial para esse local. As execuções seguintes reutilizam o mesmo banco.
 
-```sh
-npm run build:portable
-```
+Para demonstrar a persistência, crie um lutador, personalize o visual e termine uma partida. Feche o jogo e abra `Jogar.cmd` de novo. O lutador e o resultado continuam disponíveis em **Lutadores** e **Ranking**. O menu **Lutadores** também permite editar e excluir perfis.
 
-Abra `dist/A-Arte-do-Guerreiro.html`. A versão portátil salva os dados no navegador. O servidor usa SQLite.
+## Executar pelo código-fonte
 
-## Desenvolvimento
-
-| Pasta ou arquivo | Conteúdo |
-| --- | --- |
-| `frontend/` | Interface, combate, pixel art, sprites e mapas |
-| `backend/` | API HTTP e persistência SQLite |
-| `tests/` | Testes da API e do combate |
-| `assets/source-packs/` | Pacotes originais dos sprites |
-| `portable.js` | Gerador do HTML portátil |
-
-Tecnologias usadas: JavaScript, HTML, CSS, Phaser 3.90.0, Node.js e SQLite. Use `PORT` para escolher a porta e `DOJO_DATA` para escolher onde guardar o banco. Dependências, dados locais e builds são ignorados pelo Git.
-
-Para executar os testes:
+Requer Node.js 22.13 ou superior e npm. Na raiz do repositório, execute os comandos abaixo.
 
 ```sh
-npm test
+npm ci
+npm start
 ```
+
+Abra [http://127.0.0.1:3000](http://127.0.0.1:3000). Para encerrar o servidor, pressione **Ctrl+C**. Use `PORT` para alterar a porta e `DOJO_DATA` para definir a pasta do banco.
+
+A interface usa HTML, CSS, JavaScript e Phaser. O servidor Node.js oferece a API de lutadores, partidas e ranking e persiste os dados em SQLite. A suíte de testes roda com `npm test`.
 
 ## Créditos
 
-Desenvolvido por Guilherme Gama.
+Desenvolvido por **Guilherme Gama**.
 
-Sprites de personagens e criaturas disponibilizados gratuitamente por [Luiz Melo no itch.io](https://luizmelo.itch.io/). As licenças fornecidas foram preservadas. Consulte os termos dos pacotes para redistribuição.
+Sprites de personagens e criaturas disponibilizados por Luiz Melo. [Perfil no itch.io](https://luizmelo.itch.io/)
 
 O Phaser é distribuído sob licença MIT. A mecânica de combate lateral tem como referência One Finger Death Punch.
-
-Os créditos e termos de redistribuição dos mapas ainda precisam ser identificados.
